@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How to Play STGT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  background:#0b1220;
+  color:#eaeaea;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.container{
+  max-width:480px;
+  margin:0 auto;
+  padding:24px;
+}
+h1{
+  color:#4db8ff;
+  margin-bottom:6px;
+}
+.subtitle{
+  opacity:.7;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:14px;
+  margin-bottom:10px;
+  border:none;
+  border-radius:10px;
+  background:#1e88ff;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+.btn:active{opacity:.7}
+
+/* TAB */
+.tabs{
+  display:flex;
+  gap:10px;
+  margin:20px 0;
+}
+.tabs button{
+  flex:1;
+  padding:10px;
+  background:#141c2f;
+  border:none;
+  color:#aaa;
+  border-radius:8px;
+  cursor:pointer;
+}
+.tabs button.active{
+  background:#1e88ff;
+  color:#fff;
+}
+
+/* CONTENT */
+.content{
+  background:#11192d;
+  padding:16px;
+  border-radius:12px;
+  display:none;
+}
+.content.active{display:block}
+ol{padding-left:18px}
+pre{
+  background:#000;
+  padding:12px;
+  border-radius:8px;
+  overflow:auto;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>How to Play STGT</h1>
+<div class="subtitle">Learn how to connect to STGT GTPS Server</div>
+
+<!-- COPY BUTTONS -->
+<button class="btn" onclick="copy(powertunnel)">Copy Powertunnel</button>
+<button class="btn" onclick="copy(ios)">Copy iOS Host (Surge 5)</button>
+<button class="btn" onclick="copy(windows)">Copy Windows Host Text</button>
+<button class="btn" onclick="copy(macos)">Copy MacOS Host Text</button>
+
+<!-- TAB -->
+<div class="tabs">
+  <button class="active" onclick="openTab('android',this)">Android</button>
+  <button onclick="openTab('iosTab',this)">iOS</button>
+  <button onclick="openTab('windowsTab',this)">Windows</button>
+</div>
+
+<!-- ANDROID -->
+<div id="android" class="content active">
+<h3>Android Tutorial</h3>
+<ol>
+<li>Download Powertunnel App</li>
+<li>Click <b>Powertunnel</b> button</li>
+<li>Host link will be copied</li>
+<li>Open Powertunnel  Host Settings</li>
+<li>Paste host URL & set <b>On Start</b></li>
+<li>Login to your GTPS</li>
+</ol>
+</div>
+
+<!-- IOS -->
+<div id="iosTab" class="content">
+<h3>iOS Tutorial (Surge 5)</h3>
+<ol>
+<li>Download <b>Surge 5</b></li>
+<li>Press OK</li>
+<li>Open <b>Default.conf</b></li>
+<li>IMPORT  Download Profile from URL</li>
+<li>Paste iOS host  OK  Done</li>
+<li>SETUP  Allow VPN</li>
+<li>Open Growtopia & Connect</li>
+</ol>
+</div>
+
+<!-- WINDOWS -->
+<div id="windowsTab" class="content">
+<h3>Windows / MacOS Host</h3>
+<pre>
+91.134.85.13 growtopia1.com
+91.134.85.13 growtopia2.com
+91.134.85.13 www.growtopia1.com
+91.134.85.13 www.growtopia2.com
+</pre>
+
+<h4>Windows Steps</h4>
+<ol>
+<li>Win + R</li>
+<li>Type: C:\Windows\System32\drivers\etc</li>
+<li>Edit file <b>hosts</b></li>
+<li>Paste host above</li>
+<li>Save & login</li>
+</ol>
+</div>
+
+</div>
+
+<script>
+const powertunnel = "https://dash.gtps.cloud/android/585";
+const ios = "https://dash.gtps.cloud/ios/585";
+const windows = `91.134.85.13 growtopia1.com
+91.134.85.13 growtopia2.com
+91.134.85.13 www.growtopia1.com
+91.134.85.13 www.growtopia2.com`;
+const macos = windows;
+
+function copy(text){
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}
+
+function openTab(id,btn){
+  document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>

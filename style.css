@@ -1,0 +1,92 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1b1b1b, #050505);
+  color: #fff;
+}
+
+.container {
+  max-width: 460px;
+  margin: 30px auto;
+  padding: 24px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.7);
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.subtitle {
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  background: #121212;
+  border: 1px solid #2a2a2a;
+  padding: 14px;
+  border-radius: 14px;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  border-color: #4da3ff;
+  box-shadow: 0 0 12px rgba(77,163,255,0.4);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: #141414;
+  opacity: 0.6;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #4da3ff, #7fcfff);
+  color: #000;
+  font-weight: bold;
+  opacity: 1;
+}
+
+.steps {
+  background: #0f0f0f;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.steps h3, h4 {
+  margin-top: 0;
+}
+
+pre {
+  background: #000;
+  padding: 12px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
